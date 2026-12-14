@@ -335,7 +335,7 @@ fn scan_expired(
     let mut expired = Vec::new();
     let mut last: Option<String> = None;
     let mut scanned = 0usize;
-    for row in table.range::<&str>(range)? {
+    for row in table.range(range)? {
         let (key, value) = row?;
         last.replace(key.value().to_owned());
         scanned += 1;
